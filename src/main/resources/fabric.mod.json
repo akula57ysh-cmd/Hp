@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "heartsabove",
+  "version": "${version}",
+  "name": "Hearts Above",
+  "description": "Shows player HP as hearts above their heads. Golden hearts for absorption.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["heartsabove.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21"
+  }
+}
