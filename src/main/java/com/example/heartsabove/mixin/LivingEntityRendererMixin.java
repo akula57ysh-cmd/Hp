@@ -28,8 +28,8 @@ public abstract class LivingEntityRendererMixin {
 
     @Unique private static final Map<Long, Text> HA_CACHE = new HashMap<>();
     @Unique private static final String HEART = "\u2665";
-    @Unique private static final int RED = 0xFF5555;
-    @Unique private static final int HALF = 0xAA0000;
+    @Unique private static final int RED = 0xFF0000;
+    @Unique private static final int HALF = 0x990000;
     @Unique private static final int EMPTY = 0x555555;
     @Unique private static final int GOLD = 0xFFAA00;
     @Unique private static final int GOLD_HALF = 0xFFD27F;
@@ -78,12 +78,13 @@ public abstract class LivingEntityRendererMixin {
         TextRenderer tr = mc.textRenderer;
 
         matrices.push();
-        matrices.translate(0.0, holder.heartsabove$getHeight() + 0.75, 0.0);
+        // 1.1 = высота над головой. Больше число - выше от ника
+        matrices.translate(0.0, holder.heartsabove$getHeight() + 1.1, 0.0);
         matrices.multiply(mc.gameRenderer.getCamera().getRotation());
-        matrices.scale(0.02f, -0.02f, 0.02f);
-        tr.draw(text, -tr.getWidth(text) / 2f, 0f, 0xFFFFFFFF, false,
+        matrices.scale(0.025f, -0.025f, 0.025f);
+        tr.draw(text, -tr.getWidth(text) / 2f, 0f, 0xFFFFFFFF, true,
                 matrices.peek().getPositionMatrix(), vcp,
-                TextRenderer.TextLayerType.NORMAL, 0, 0xF000F0);
+                TextRenderer.TextLayerType.NORMAL, 0x66000000, 0xF000F0);
         matrices.pop();
     }
 
@@ -118,4 +119,4 @@ public abstract class LivingEntityRendererMixin {
         }
         return t;
     }
-          }
+}
